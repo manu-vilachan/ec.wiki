@@ -20,9 +20,11 @@ Además es habitual que ese componente del que se tiene dependencia cumpla ciert
 
 P.Ej.: La clase EventMessageProcessor tiene una dependencia de MailClient.
 - Partiendo de la definición:  
-`Interface IMailClient { void SendMail(string recipient, string body); }`
-- MailClient implementará el interfaz IMailClient:  
+```csharp
+Interface IMailClient { void SendMail(string recipient, string body); }
 ```
+- MailClient implementará el interfaz IMailClient:  
+```csharp
 Class MailClient : IMailClient
 {
   public SendMail(string recipient, string body)
@@ -32,7 +34,7 @@ Class MailClient : IMailClient
 }
 ```
 - Finalmente el constructor de la clase EventMessageProcessor lo definiremos con el parámetro de la dependencia, para poder hacer uso de ella posteriormente:
-```
+```csharp
 Class EventMessageProcessor
 {
   public EventMessageProcessor(IMailClient mailClient)
@@ -45,7 +47,7 @@ Class EventMessageProcessor
 }
 ```
 - El uso conjunto de las clases anteriores pordía ser el siguiente:
-```
+```csharp
    ...
 var mailClient = new MailClient();
 var processor = new EventMessageProcessor(mailClient);
