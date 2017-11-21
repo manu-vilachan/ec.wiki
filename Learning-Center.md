@@ -52,3 +52,10 @@ var processor = new EventMessageProcessor(mailClient);
 processor.ProcessEvent(eventReceived);
    ...
 ```
+
+### Inversión de Control
+<https://github.com/castleproject/Windsor/blob/master/docs/ioc.md>  
+<https://github.com/castleproject/Windsor/blob/master/docs/README.md>
+
+### Recursos
+[Patrones de Diseño](http://www.dofactory.com/net/design-patterns)
